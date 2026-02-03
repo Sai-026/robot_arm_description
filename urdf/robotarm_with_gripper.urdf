@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="robot_arm">
+  
+  <link name="base_link"/>
+  
+  <joint name="base_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="bottom_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="bottom_link">
+    <inertial>
+      <origin xyz="0.00021766 -7.7136E-05 0.076189" rpy="0 0 0" />
+      <mass value="2.7659" />
+      <inertia ixx="0.0070675" ixy="-7.3342E-06" ixz="-3.9402E-05" iyy="0.0076692" iyz="-7.9801E-06" izz="0.0080534" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/bottom_link.STL" />
+      </geometry>
+      <material name="blue">
+        <color rgba="0.2 0.2 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/bottom_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="bottom2shoulder_joint" type="revolute">
+    <origin xyz="0.004251 0 0.1625" rpy="0 0 0" />
+    <parent link="bottom_link" />
+    <child link="bottom2shoulder_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="1.0"/>
+    <dynamics damping="0.7" friction="0.1" />
+  </joint>
+  
+  <link name="bottom2shoulder_link">
+    <inertial>
+      <origin xyz="0.00062119 -0.012707 0.095824" rpy="0 0 0" />
+      <mass value="1.0231" />
+      <inertia ixx="0.003544" ixy="1.8691E-05" ixz="-3.4714E-05" iyy="0.0031626" iyz="0.0007101" izz="0.0012017" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/bottom2shoulder_link.STL" />
+      </geometry>
+      <material name="orange">
+        <color rgba="1 0.5 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/bottom2shoulder_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="shoulder2elbow0_joint" type="revolute">
+    <origin xyz="0.003662 -0.074911 0.15" rpy="1.5708 0 0" />
+    <parent link="bottom2shoulder_link" />
+    <child link="shoulder2elbow0_link" />
+    <axis xyz="-0.048827 0 -0.99881" />
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+    <dynamics damping="0.7" friction="0.1" />
+  </joint>
+  
+  <link name="shoulder2elbow0_link">
+    <inertial>
+      <origin xyz="0.10191 0.01271 0.053222" rpy="0 0 0" />
+      <mass value="1.5436" />
+      <inertia ixx="0.0020541" ixy="-0.0011037" ixz="0.00038845" iyy="0.010517" iyz="5.3957E-05" izz="0.0099811" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/shoulder2elbow0_link.STL" />
+      </geometry>
+      <material name="blue">
+        <color rgba="0.2 0.2 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/shoulder2elbow0_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="elbow02elbow1_joint" type="revolute">
+    <origin xyz="0.19814 0.02542 -0.0096863" rpy="3.1416 0 0" />
+    <parent link="shoulder2elbow0_link" />
+    <child link="elbow02elbow1_link" />
+    <axis xyz="-0.048827 0 0.99881" />
+    <limit lower="-2.0" upper="2.0" effort="100" velocity="1.0"/>
+    <dynamics damping="0.7" friction="0.1" />
+  </joint>
+  
+  <link name="elbow02elbow1_link">
+    <inertial>
+      <origin xyz="-0.022671 -0.098009 0.057096" rpy="0 0 0" />
+      <mass value="1.5436" />
+      <inertia ixx="0.010312" ixy="-0.0017037" ixz="1.5269E-05" iyy="0.0022391" iyz="-8.3288E-05" izz="0.010001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/elbow02elbow1_link.STL" />
+      </geometry>
+      <material name="orange">
+        <color rgba="1 0.5 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/elbow02elbow1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="elbow12wrist_joint" type="revolute">
+    <origin xyz="-0.039664 -0.19602 -0.001939" rpy="3.1416 0 0" />
+    <parent link="elbow02elbow1_link" />
+    <child link="elbow12wrist_link" />
+    <axis xyz="0.048827 0 0.99881" />
+    <limit lower="-1.57" upper="1.57" effort="50" velocity="1.0"/>
+    <dynamics damping="0.7" friction="0.1" />
+  </joint>
+  
+  <link name="elbow12wrist_link">
+    <inertial>
+      <origin xyz="0.016759 0.014391 0.054101" rpy="0 0 0" />
+      <mass value="0.64611" />
+      <inertia ixx="0.00093115" ixy="-0.00015246" ixz="-0.00019378" iyy="0.00094389" iyz="-0.00018422" izz="0.00082217" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/elbow12wrist_link.STL" />
+      </geometry>
+      <material name="blue">
+        <color rgba="0.2 0.2 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/elbow12wrist_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <joint name="wrist2end_joint" type="revolute">
+    <origin xyz="0.056083 0.053577 0.072348" rpy="-1.5708 0 0" />
+    <parent link="elbow12wrist_link" />
+    <child link="wrist2end_link" />
+    <axis xyz="-0.69895 -0.034168 -0.71436" />
+    <limit lower="-3.14" upper="3.14" effort="50" velocity="1.0"/>
+    <dynamics damping="0.7" friction="0.1" />
+  </joint>
+  
+  <link name="wrist2end_link">
+    <inertial>
+      <origin xyz="0.045658 0.019669 0.044524" rpy="0 0 0" />
+      <mass value="1.0016" />
+      <inertia ixx="0.0022017" ixy="-0.00018097" ixz="-0.00019782" iyy="0.0013008" iyz="-4.9269E-05" izz="0.0022184" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/wrist2end_link.STL" />
+      </geometry>
+      <material name="orange">
+        <color rgba="1 0.5 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_description/meshes/wrist2end_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="gripper_link">
+    <inertial>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.02" length="0.06"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.02" length="0.06"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="gripper_joint" type="fixed">
+    <parent link="wrist2end_link"/>
+    <child link="gripper_link"/>
+    <origin xyz="0.08 0 0" rpy="0 1.57 0"/>
+  </joint>
+
+  <gazebo reference="bottom_link">
+    <material>Gazebo/Blue</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>true</self_collide>
+  </gazebo>
+  
+  <gazebo reference="bottom2shoulder_link">
+    <material>Gazebo/Orange</material>
+    <self_collide>true</self_collide>
+  </gazebo>
+  
+  <gazebo reference="shoulder2elbow0_link">
+    <material>Gazebo/Blue</material>
+    <self_collide>true</self_collide>
+  </gazebo>
+  
+  <gazebo reference="elbow02elbow1_link">
+    <material>Gazebo/Orange</material>
+    <self_collide>true</self_collide>
+  </gazebo>
+  
+  <gazebo reference="elbow12wrist_link">
+    <material>Gazebo/Blue</material>
+    <self_collide>true</self_collide>
+  </gazebo>
+  
+  <gazebo reference="wrist2end_link">
+    <material>Gazebo/Orange</material>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <gazebo reference="gripper_link">
+    <material>Gazebo/Gray</material>
+    <self_collide>true</self_collide>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros_joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+      <update_rate>50</update_rate>
+      <joint_name>bottom2shoulder_joint</joint_name>
+      <joint_name>shoulder2elbow0_joint</joint_name>
+      <joint_name>elbow02elbow1_joint</joint_name>
+      <joint_name>elbow12wrist_joint</joint_name>
+      <joint_name>wrist2end_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros_joint_pose_trajectory" filename="libgazebo_ros_joint_pose_trajectory.so">
+      <update_rate>100</update_rate>
+      <frame_id>base_link</frame_id> 
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros_vacuum_gripper" filename="libgazebo_ros_vacuum_gripper.so">
+      <robot_namespace>/robot_arm</robot_namespace>
+      <link_name>gripper_link</link_name>
+      <max_distance>0.05</max_distance>
+    </plugin>
+  </gazebo>
+
+</robot>
